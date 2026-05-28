@@ -36,6 +36,17 @@ interface ClickUpTask {
   custom_fields: CustomField[];
 }
 
+interface Comment {
+  id: string;
+  comment_text: string;
+  date: string;
+  user: {
+    username: string;
+    initials: string;
+    color: string;
+  };
+}
+
 export default function ClickUpTasksModule() {
   const [tasks, setTasks] = useState<ClickUpTask[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -137,7 +148,6 @@ export default function ClickUpTasksModule() {
 
             {/* Listado de información */}
             <div className="info-list">
-              
               <div className="meta-row-full">
                 <span className="meta-label">Persona Asignada</span>
                 <span className="meta-value font-bold">
@@ -206,19 +216,146 @@ export default function ClickUpTasksModule() {
                 </span>
               </div>
 
-              {/* Fila Destacada con Esteroides Visuales */}
               <div className="meta-row-full highlight-row">
                 <span className="meta-label">Nombre Completo</span>
                 <span className="meta-value font-bold">
                   {getCustomFieldValue(task, '28f73905-6ec5-4798-a116-a73fa1221b60')}
                 </span>
               </div>
-
             </div>
+
+            {/* Nueva Sección de Comentarios */}
+            <TaskComments taskId={task.id} token={token} />
 
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   Subcomponente Integrado para Gestión de Comentarios
+   ========================================================================== */
+function TaskComments({ taskId, token }: { taskId: string; token: string | undefined }) {
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [newComment, setNewComment] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [loadingComments, setLoadingComments] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const fetchComments = async () => {
+    if (!token) return;
+    setLoadingComments(true);
+    try {
+      const response = await fetch(`https://api.clickup.com/api/v2/task/${taskId}/comment`, {
+        method: 'GET',
+        headers: { 'Authorization': token }
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setComments(data.comments || []);
+      }
+    } catch (err) {
+      console.error("Error cargando comentarios", err);
+    } finally {
+      setLoadingComments(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchComments();
+    }
+  }, [isOpen]);
+
+  const handleAddComment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newComment.trim() || !token) return;
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(`https://api.clickup.com/api/v2/task/${taskId}/comment`, {
+        method: 'POST',
+        headers: {
+          'Authorization': token,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ comment_text: newComment })
+      });
+
+      if (response.ok) {
+        setNewComment('');
+        // Refrescar lista de comentarios para ver el nuevo
+        await fetchComments();
+      } else {
+        alert("No se pudo agregar el comentario en ClickUp.");
+      }
+    } catch (err) {
+      console.error("Error al publicar comentario", err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="comments-section">
+      <button 
+        className="btn-toggle-comments" 
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        {isOpen ? '▲ Ocultar Comentarios' : '▼ Ver Comentarios'}
+      </button>
+
+      {isOpen && (
+        <div className="comments-body">
+          {/* Lista de Comentarios Existentes */}
+          <div className="comments-list">
+            {loadingComments ? (
+              <p className="comment-loading-text">Cargando comentarios...</p>
+            ) : comments.length === 0 ? (
+              <p className="comment-empty-text">No hay comentarios en esta tarea.</p>
+            ) : (
+              comments.map((comment) => (
+                <div key={comment.id} className="comment-item">
+                  <div className="comment-user-row">
+                    <span 
+                      className="comment-avatar" 
+                      style={{ backgroundColor: comment.user.color || 'var(--color-gray)' }}
+                    >
+                      {comment.user.initials}
+                    </span>
+                    <span className="comment-username">{comment.user.username}</span>
+                    <span className="comment-date">
+                      {new Date(parseInt(comment.date)).toLocaleDateString('es-CO', { hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                  </div>
+                  <p className="comment-text">{comment.comment_text}</p>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Formulario para agregar comentario */}
+          <form onSubmit={handleAddComment} className="comment-form">
+            <input 
+              type="text" 
+              placeholder="Escribe un comentario..." 
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              disabled={submitting}
+              className="comment-input"
+            />
+            <button 
+              type="submit" 
+              disabled={submitting || !newComment.trim()} 
+              className="comment-submit-btn"
+            >
+              {submitting ? '...' : 'Enviar'}
+            </button>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
