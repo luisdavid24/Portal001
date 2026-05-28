@@ -1,12 +1,14 @@
 import './App.css';
-import ClickUpList from './ClickUpList';
+
+import ClickUpTasksModule from "./ClickUpTasksModule";
 
 function App() {
   return (
     <div className="app-container">
-      <ClickUpList />
+<      ClickUpTasksModule />
     </div>
   );
 }
 
 export default App;
+
