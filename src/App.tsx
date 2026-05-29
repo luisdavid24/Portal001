@@ -1,14 +1,16 @@
 import './App.css';
-
-import ClickUpTasksModule from "./ClickUpTasksModule";
+import Navbar from './components/Navbar/Navbar';
+import ClickUpTasksModule from './ClickUpTasksModule';
 
 function App() {
   return (
-    <div className="app-container">
-<      ClickUpTasksModule />
-    </div>
+    <>
+      <Navbar />
+      <main style={{ padding: '2rem' }}>
+        <ClickUpTasksModule />
+      </main>
+    </>
   );
 }
 
 export default App;
-

@@ -1,0 +1,103 @@
+.tronex-navbar {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 1.5rem;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+/* Estilos del Logo/Branding */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.brand-bold {
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.brand-divider {
+  margin: 0 10px;
+  color: var(--color-gray);
+  font-weight: 300;
+}
+
+.brand-subtitle {
+  font-size: 0.95rem;
+  color: var(--color-light-bg);
+  font-weight: 400;
+}
+
+/* Estilos del Menú */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1rem;
+  height: 100%;
+  align-items: center;
+}
+
+/* Botones de Navegación */
+.nav-link-btn {
+  background: none;
+  border: none;
+  color: var(--color-light-bg);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.nav-link-btn:hover {
+  color: var(--color-white);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estado Activo usando el Rojo Corporativo */
+.nav-link-btn.active {
+  color: var(--color-white);
+  background-color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(209, 0, 28, 0.4);
+}
+
+/* Responsive para pantallas pequeñas */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem 0;
+    gap: 1rem;
+  }
+
+  .navbar-menu {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .navbar-menu li, .nav-link-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
