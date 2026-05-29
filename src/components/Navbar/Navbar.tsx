@@ -1,12 +1,18 @@
+// src/components/Navbar/Navbar.tsx
+
 import { useState } from 'react';
-import { TRONEX_NAV_LINKS } from './navConfig';
+// 1. Agrega esta línea de importación para traer los links y los tipos:
+import { TRONEX_NAV_LINKS } from './navConfig'; 
 import { NavItem } from './NavItem';
 import './Navbar.css';
 
-export default function Navbar() {
-  // Estado para controlar qué mesa de ayuda está seleccionada actualmente
-  const [activeTab, setActiveTab] = useState<string>(TRONEX_NAV_LINKS[0].id);
+// Modificación sutil de los Props del Navbar (Lifting State Up)
+interface NavbarProps {
+  activeTab: string;
+  onTabChange: (id: string) => void;
+}
 
+export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
   return (
     <nav className="tronex-navbar">
       <div className="navbar-container">
@@ -17,14 +23,14 @@ export default function Navbar() {
           <span className="brand-subtitle">Mesas de Ayuda</span>
         </div>
 
-        {/* Lista de Navegación (Abierta a extensiones gracias a SOLID) */}
+        {/* Lista de Navegación usando los datos importados */}
         <ul className="navbar-menu">
           {TRONEX_NAV_LINKS.map((link) => (
             <NavItem
               key={link.id}
               item={link}
               isActive={activeTab === link.id}
-              onClick={setActiveTab}
+              onClick={onTabChange} // Eleva el estado al contenedor superior (App.tsx)
             />
           ))}
         </ul>
