@@ -269,7 +269,6 @@ export default function ClickUpTasksModule() {
   );
 }
 
-/* El subcomponente TaskComments se mantiene exactamente igual... */
 function TaskComments({ taskId, token }: { taskId: string; token: string | undefined }) {
   const [comments, setComments] = useState<Comment[]>([]);
   const [newComment, setNewComment] = useState('');
@@ -287,7 +286,12 @@ function TaskComments({ taskId, token }: { taskId: string; token: string | undef
       });
       if (response.ok) {
         const data = await response.json();
-        setComments(data.comments || []);
+        const rawComments: Comment[] = data.comments || [];
+        
+        // ORDENAMIENTO AQUÍ: Ordena de menor timestamp (más viejo) a mayor (más nuevo)
+        const sortedComments = rawComments.sort((a, b) => parseInt(a.date) - parseInt(b.date));
+        
+        setComments(sortedComments);
       }
     } catch (err) {
       console.error("Error cargando comentarios", err);
