@@ -1,0 +1,131 @@
+.tronex-footer {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  padding: 3.5rem 1.5rem 0 1.5rem;
+  margin-top: 5rem; /* Separación prudente del contenido principal */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Sección de Marca */
+.footer-brand-section {
+  max-width: 360px;
+}
+
+.footer-brand-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.5px;
+}
+
+.footer-brand-desc {
+  color: var(--color-gray);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Grid de Secciones Dinámicas */
+.footer-grid-sections {
+  display: flex;
+  gap: 4rem;
+}
+
+.footer-column {
+  min-width: 180px;
+}
+
+.footer-column-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--color-light-bg);
+}
+
+/* Listas internas del footer */
+.footer-links-list,
+.footer-text-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-link {
+  color: var(--color-gray);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-primary); /* Resalta con tu Rojo Corporativo */
+}
+
+.footer-text-item {
+  color: var(--color-gray);
+  font-size: 0.9rem;
+}
+
+/* Barra inferior de Copyright */
+.footer-bottom-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--color-gray);
+}
+
+.footer-bottom-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom-container p {
+  margin: 0;
+}
+
+.footer-version {
+  font-family: monospace;
+  background-color: rgba(255, 255, 255, 0.03);
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+}
+
+/* Ajustes Responsivos */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .footer-brand-section {
+    max-width: 100%;
+  }
+
+  .footer-grid-sections {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-bottom-container {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+}
