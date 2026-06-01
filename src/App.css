@@ -1,10 +1,49 @@
-
 :root {
-  --color-primary: #D1001C;    /* Rojo corporativo / Acentos principales */
-  --color-dark: #262626;       /* Gris muy oscuro / Texto principal o fondos oscuros */
-  --color-white: #FFFFFF;      /* Blanco / Fondos puros, texto sobre oscuro */
-  --color-gray: #767676;       /* Gris medio / Texto secundario, subtítulos o bordes */
-  --color-light-bg: #F4F5F7;   /* Gris claro / Fondo general de la app o tarjetas */
+  --color-primary: #1C6F36;    /* Verde oscuro orgánico / Textos principales y logos */
+  --color-accent: #00B130;     /* Verde brillante / Botones, estados de éxito o acentos "90% aprovechable" */
+  --color-dark: #3F474A;       /* Gris carbón / Texto del menú principal, iconos y subtítulos */
+  --color-white: #FFFFFF;      /* Blanco puro / Encabezados limpios o tarjetas */
+  --color-gray: #707070;       /* Gris medio / Texto de párrafos del cuerpo */
+  --color-light-bg: #F7F7F7;   /* Off-white / Fondo general de la sección inferior */
+  --color-shadow: rgba(0, 0, 0, 0.15);
+  --color-hover-bg: rgba(255, 255, 255, 0.05);
+  --color-accent-shadow: rgba(0, 177, 48, 0.4);
+  --color-border-subtle: rgba(255, 255, 255, 0.05); /* Líneas de división internas sobre oscuro */
+  --color-bg-pill: rgba(255, 255, 255, 0.03);       /* Fondo de la píldora de versión */
+}
+
+body {
+  background-color: var(--color-light-bg);
+  color: var(--color-gray);    /* Cambiado para suavizar la lectura como en el sitio web */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.bg-dark {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Opcional: Clase extra para usar el verde brillante de acento */
+.text-accent {
+  color: var(--color-accent);
+}
+.bg-accent {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* :root {
+  --color-primary: #D1001C;   
+  --color-dark: #262626;       
+  --color-white: #FFFFFF;      
+  --color-gray: #767676;       
+  --color-light-bg: #F4F5F7;   
 }
 
 body {
@@ -22,4 +61,4 @@ body {
 .bg-dark {
   background-color: var(--color-dark);
   color: var(--color-white);
-}
+} */

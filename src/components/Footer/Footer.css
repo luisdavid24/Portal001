@@ -3,7 +3,7 @@
   color: var(--color-white);
   padding: 3.5rem 1.5rem 0 1.5rem;
   margin-top: 5rem; /* Separación prudente del contenido principal */
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .footer-container {
@@ -72,7 +72,7 @@
 }
 
 .footer-link:hover {
-  color: var(--color-primary); /* Resalta con tu Rojo Corporativo */
+  color: var(--color-primary); /* Resalta con el nuevo verde orgánico principal */
 }
 
 .footer-text-item {
@@ -82,7 +82,7 @@
 
 /* Barra inferior de Copyright */
 .footer-bottom-bar {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--color-border-subtle);
   padding: 1.5rem 0;
   font-size: 0.85rem;
   color: var(--color-gray);
@@ -102,7 +102,7 @@
 
 .footer-version {
   font-family: monospace;
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--color-bg-pill);
   padding: 0.2rem 0.5rem;
   border-radius: 3px;
 }

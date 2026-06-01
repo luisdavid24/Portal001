@@ -1,7 +1,7 @@
 .tronex-navbar {
   background-color: var(--color-dark);
   color: var(--color-white);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px var(--color-shadow);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -70,15 +70,15 @@
 
 .nav-link-btn:hover {
   color: var(--color-white);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--color-hover-bg);
 }
 
-/* Estado Activo usando el Rojo Corporativo */
+/* Estado Activo usando el nuevo Verde de Acento/Sostenibilidad */
 .nav-link-btn.active {
   color: var(--color-white);
-  background-color: var(--color-primary);
+  background-color: var(--color-accent); /* Cambiado de primary a accent para destacar la pestaña activa */
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(209, 0, 28, 0.4);
+  box-shadow: 0 2px 8px var(--color-accent-shadow);
 }
 
 /* Responsive para pantallas pequeñas */
