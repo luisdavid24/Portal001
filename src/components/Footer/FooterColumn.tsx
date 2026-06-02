@@ -1,3 +1,5 @@
+// src/components/Footer/FooterColumn.tsx
+
 import type { FooterSection } from './footerConfig';
 
 interface FooterColumnProps {
@@ -9,7 +11,6 @@ export function FooterColumn({ section }: FooterColumnProps) {
     <div className="footer-column">
       <h4 className="footer-column-title">{section.title}</h4>
       
-      {/* Si la sección tiene enlaces */}
       {section.links && (
         <ul className="footer-links-list">
           {section.links.map((link, index) => (
@@ -22,7 +23,6 @@ export function FooterColumn({ section }: FooterColumnProps) {
         </ul>
       )}
 
-      {/* Si la sección tiene texto informativo plano */}
       {section.content && (
         <ul className="footer-text-list">
           {section.content.map((text, index) => (

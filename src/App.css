@@ -10,7 +10,13 @@
   --color-accent-shadow: rgba(0, 177, 48, 0.4);
   --color-border-subtle: rgba(255, 255, 255, 0.05); /* Líneas de división internas sobre oscuro */
   --color-bg-pill: rgba(255, 255, 255, 0.03);       /* Fondo de la píldora de versión */
+  --recopila-green: #3B7A3F;
+  --recopila-gray: #616161;
+  --recopila-light-bg: #ffffff;
+  --recopila-border: #e0e0e0;
+  --recopila-hover: #f4f6f4;
 }
+
 
 body {
   background-color: var(--color-light-bg);

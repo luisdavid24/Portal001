@@ -1,3 +1,5 @@
+// src/components/Footer/Footer.tsx
+
 import { TRONEX_FOOTER_DATA } from './footerConfig';
 import { FooterColumn } from './FooterColumn';
 import './Footer.css';
@@ -6,32 +8,58 @@ export default function Footer() {
   const { companyName, copyrightYear, sections } = TRONEX_FOOTER_DATA;
 
   return (
-    <footer className="tronex-footer">
+    <footer className="recopila-footer">
+      
+      {/* Botón de Acción Destacado - Solicitud de Servicios */}
+      <div className="footer-cta-container">
+        <a 
+          href="https://forms.clickup.com/90132307382/f/2ky4vqdp-23613/1BTBY7BWS39FIMI4L1" 
+          target="_blank" 
+          rel="noopener noreferrer"
+          className="btn-footer-cta"
+        >
+          📋 Solicitud de servicios o productos a RECOPILA
+        </a>
+      </div>
+
       <div className="footer-container">
         
-        {/* Bloque de Identidad de Marca */}
-        <div className="footer-brand-section">
-          <h3 className="footer-brand-title">
-            TRONEX <span className="text-primary">.</span>
-          </h3>
-          <p className="footer-brand-desc">
-            Plataforma centralizada para la gestión, control y clasificación de operaciones logísticas y de soporte.
-          </p>
+        {/* Bloque Izquierdo: Dinámico (Ej: Contáctanos) */}
+        <div className="footer-grid-sections">
+          {sections.slice(0, 1).map((section, index) => (
+            <FooterColumn key={index} section={section} />
+          ))}
         </div>
 
-        {/* Bloques Dinámicos (Inyección de dependencias de configuración - SOLID) */}
+        {/* Bloque Central: Logo Corporativo e Identidad Visual (Según image_492a41.png) */}
+        <div className="footer-brand-center">
+          <div className="brand-slogan">Reúne • Recolecta • Revive</div>
+          <div className="brand-logo-text">
+            <span className="logo-reco">reco</span>
+            <span className="logo-pila">pila<span className="logo-leaf">🍃</span></span>
+          </div>
+          
+          {/* Iconos de Redes Sociales Simulados */}
+          <div className="footer-socials">
+            <span className="social-icon">f</span>
+            <span className="social-icon">📷</span>
+            <span className="social-icon">💬</span>
+          </div>
+        </div>
+
+        {/* Bloque Derecho: Dinámico (Ej: Navega) */}
         <div className="footer-grid-sections">
-          {sections.map((section, index) => (
+          {sections.slice(1).map((section, index) => (
             <FooterColumn key={index} section={section} />
           ))}
         </div>
 
       </div>
 
-      {/* Barra Inferior de Copyright */}
+      {/* Barra Inferior Corp: Fondo Verde Sólido */}
       <div className="footer-bottom-bar">
         <div className="footer-bottom-container">
-          <p>&copy; {copyrightYear} {companyName}. Todos los derechos reservados.</p>
+          <p>Todos los derechos reservados &copy; {copyrightYear} {companyName.toUpperCase()}</p>
           <p className="footer-version">v1.2.0</p>
         </div>
       </div>

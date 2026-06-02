@@ -1,9 +1,36 @@
-.tronex-footer {
-  background-color: var(--color-dark);
+
+.recopila-footer {
+  background-color: #EAEAEA; /* Gris claro de fondo de acuerdo a image_492a41.png */
+  color: var(--color-dark);
+  padding: 2.5rem 0 0 0;
+  margin-top: 5rem;
+  border-top: 1px solid var(--recopila-border);
+}
+
+.footer-cta-container {
+  max-width: 1200px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-footer-cta {
+  background-color: var(--color-accent); /* Verde brillante de acento */
   color: var(--color-white);
-  padding: 3.5rem 1.5rem 0 1.5rem;
-  margin-top: 5rem; /* Separación prudente del contenido principal */
-  border-top: 1px solid var(--color-border-subtle);
+  padding: 0.8rem 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 30px;
+  box-shadow: 0 4px 12px var(--color-accent-shadow);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-footer-cta:hover {
+  background-color: var(--color-primary); /* Cambia al verde oscuro al pasar el cursor */
+  transform: translateY(-2px);
 }
 
 .footer-container {
@@ -11,49 +38,92 @@
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  gap: 3rem;
+  align-items: flex-start;
+  gap: 2rem;
   padding-bottom: 3rem;
 }
 
-/* Sección de Marca */
-.footer-brand-section {
-  max-width: 360px;
+/* Identidad Centralizada (Efecto image_492a41.png) */
+.footer-brand-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
 }
 
-.footer-brand-title {
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin: 0 0 1rem 0;
-  letter-spacing: 0.5px;
+.footer-brand-center .brand-slogan {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: -2px;
 }
 
-.footer-brand-desc {
-  color: var(--color-gray);
+.footer-brand-center .brand-logo-text {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.footer-brand-center .logo-reco {
+  color: var(--color-primary);
+}
+
+.footer-brand-center .logo-pila {
+  color: var(--color-dark);
+  position: relative;
+}
+
+.footer-brand-center .logo-leaf {
+  font-size: 1.2rem;
+  position: absolute;
+  bottom: 8px;
+  right: -20px;
+}
+
+/* Redes sociales circulares inferiores */
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.social-icon {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
   font-size: 0.9rem;
-  line-height: 1.6;
-  margin: 0;
+  cursor: pointer;
+  transition: opacity 0.2s;
 }
 
-/* Grid de Secciones Dinámicas */
+.social-icon:hover {
+  opacity: 0.85;
+}
+
+/* Grid de Secciones Dinámicas a los lados */
 .footer-grid-sections {
   display: flex;
-  gap: 4rem;
+  flex-direction: column;
 }
 
-.footer-column {
-  min-width: 180px;
+.footer-column .footer-column-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary); /* Títulos de columnas en Verde Oscuro Orgánico */
+  margin: 0 0 1rem 0;
+  text-transform: capitalize;
+  letter-spacing: 0;
 }
 
-.footer-column-title {
-  font-size: 1rem;
-  font-weight: 600;
-  margin: 0 0 1.25rem 0;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--color-light-bg);
-}
-
-/* Listas internas del footer */
+/* Listas internas */
 .footer-links-list,
 .footer-text-list {
   list-style: none;
@@ -61,31 +131,27 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
-.footer-link {
-  color: var(--color-gray);
+.footer-link, .footer-text-item {
+  color: var(--color-dark);
   text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .footer-link:hover {
-  color: var(--color-primary); /* Resalta con el nuevo verde orgánico principal */
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
-.footer-text-item {
-  color: var(--color-gray);
-  font-size: 0.9rem;
-}
-
-/* Barra inferior de Copyright */
 .footer-bottom-bar {
-  border-top: 1px solid var(--color-border-subtle);
-  padding: 1.5rem 0;
-  font-size: 0.85rem;
-  color: var(--color-gray);
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .footer-bottom-container {
@@ -94,6 +160,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 1.5rem;
 }
 
 .footer-bottom-container p {
@@ -102,30 +169,25 @@
 
 .footer-version {
   font-family: monospace;
-  background-color: var(--color-bg-pill);
+  background-color: rgba(255, 255, 255, 0.15);
   padding: 0.2rem 0.5rem;
-  border-radius: 3px;
+  border-radius: 4px;
 }
-
-/* Ajustes Responsivos */
 @media (max-width: 768px) {
   .footer-container {
     flex-direction: column;
-    gap: 2.5rem;
+    align-items: center;
+    text-align: center;
+    gap: 3rem;
   }
 
-  .footer-brand-section {
-    max-width: 100%;
-  }
-
-  .footer-grid-sections {
-    flex-direction: column;
-    gap: 2rem;
+  .footer-brand-center {
+    order: -1; /* El logo se posiciona arriba en móviles */
   }
 
   .footer-bottom-container {
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.5rem;
     text-align: center;
   }
 }
