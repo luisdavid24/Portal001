@@ -1,4 +1,4 @@
-import type { CustomField, ClickUpTask } from '../interfaces';
+import type { ClickUpTask } from '../interfaces';
 
 export const formatDate = (timestamp: string | null | undefined): string => {
   if (!timestamp) return '—';

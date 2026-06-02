@@ -1,9 +1,6 @@
 import './Navbar.css';
 
-interface NavbarProps {
-  activeTab: string;
-  onTabChange: (id: string) => void;
-}
+
 
 export default function Navbar() {
   return (

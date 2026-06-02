@@ -6,7 +6,7 @@ import ClickUpTicketsModule from './components/ClickUpTicketsModule'; // Mesa 2 
 import "./App.css";
 
 function App() {
-  const [currentMesa, setCurrentMesa] = useState<string>('recopila');
+  const [currentMesa] = useState<string>('recopila');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
