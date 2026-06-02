@@ -1,7 +1,3 @@
-// src/components/Navbar/Navbar.tsx
-
-import { TRONEX_NAV_LINKS } from './navConfig'; 
-import { NavItem } from './NavItem';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -9,7 +5,7 @@ interface NavbarProps {
   onTabChange: (id: string) => void;
 }
 
-export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
+export default function Navbar() {
   return (
     <nav className="recopila-navbar">
       <div className="navbar-container">
@@ -23,17 +19,7 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
           </div>
         </div>
 
-        {/* Lista de Navegación */}
-        <ul className="navbar-menu">
-          {TRONEX_NAV_LINKS.map((link) => (
-            <NavItem
-              key={link.id}
-              item={link}
-              isActive={activeTab === link.id}
-              onClick={onTabChange}
-            />
-          ))}
-        </ul>
+        
       </div>
     </nav>
   );

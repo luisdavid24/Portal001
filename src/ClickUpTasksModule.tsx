@@ -36,11 +36,7 @@ export default function ClickUpTasksModule() {
         )}
       </div>
 
-      {/* Estructura condicional:
-        1. Si NO está buscando, podemos mostrar un mensaje invitando a buscar (o dejarlo en blanco).
-        2. Si SÍ está buscando y no hay resultados, muestra el mensaje de "No se encontraron tareas".
-        3. Si SÍ está buscando y hay resultados, renderiza las tarjetas.
-      */}
+      
       {!isSearching ? (
         <div className="search-prompt">
           <p>Introduce un correo electrónico para consultar las tareas asignadas.</p>

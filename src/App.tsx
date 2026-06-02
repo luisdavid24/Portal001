@@ -10,7 +10,7 @@ function App() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-      <Navbar activeTab={currentMesa} onTabChange={setCurrentMesa} />
+      <Navbar />
       
       <main style={{ flex: 1, padding: '2rem max(1.5rem, calc((100% - 1200px) / 2))' }}>
         {currentMesa === 'recopila' ? (
