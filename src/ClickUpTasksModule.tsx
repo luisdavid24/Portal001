@@ -13,6 +13,9 @@ export default function ClickUpTasksModule() {
   if (loading) return <div className="loading">Cargando datos desde ClickUp...</div>;
   if (error) return <div className="error">⚠️ Error: {error}</div>;
 
+  // Verificamos si el usuario ha escrito algo en el input (quitando espacios vacíos)
+  const isSearching = emailFilter.trim() !== '';
+
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
@@ -33,7 +36,16 @@ export default function ClickUpTasksModule() {
         )}
       </div>
 
-      {filteredTasks.length === 0 ? (
+      {/* Estructura condicional:
+        1. Si NO está buscando, podemos mostrar un mensaje invitando a buscar (o dejarlo en blanco).
+        2. Si SÍ está buscando y no hay resultados, muestra el mensaje de "No se encontraron tareas".
+        3. Si SÍ está buscando y hay resultados, renderiza las tarjetas.
+      */}
+      {!isSearching ? (
+        <div className="search-prompt">
+          <p>Introduce un correo electrónico para consultar las tareas asignadas.</p>
+        </div>
+      ) : filteredTasks.length === 0 ? (
         <div className="no-results">
           No se encontraron tareas con el correo electrónico: <strong>{emailFilter}</strong>
         </div>
