@@ -1,8 +1,7 @@
-// src/components/Footer/Footer.tsx
-
 import { TRONEX_FOOTER_DATA } from './footerConfig';
 import { FooterColumn } from './FooterColumn';
 import './Footer.css';
+import Logo from '../../../public/recopila-logo.png';
 
 export default function Footer() {
   const { companyName, copyrightYear, sections } = TRONEX_FOOTER_DATA;
@@ -35,8 +34,12 @@ export default function Footer() {
         <div className="footer-brand-center">
           <div className="brand-slogan">Reúne • Recolecta • Revive</div>
           <div className="brand-logo-text">
-            <span className="logo-reco">reco</span>
-            <span className="logo-pila">pila<span className="logo-leaf">🍃</span></span>
+            <img 
+            src={Logo} 
+            alt="Recopila Logo" 
+            className="brand-logo-img"
+          />
+            
           </div>
           
           {/* Iconos de Redes Sociales Simulados */}
