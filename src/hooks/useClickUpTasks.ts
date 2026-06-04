@@ -1,3 +1,4 @@
+// src/hooks/useClickUpTasks.ts
 import { useState, useEffect, useMemo } from 'react';
 import { clickUpService } from '../services/clickupService';
 import { getCustomFieldValue } from '../utils/formatters';
@@ -7,7 +8,9 @@ export function useClickUpTasks(token: string | undefined, listId: string | unde
   const [tasks, setTasks] = useState<ClickUpTask[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [emailFilter, setEmailFilter] = useState('');
+  
+  // Este estado guardará el correo que SÓLO se aplica al hacer click en "Buscar"
+  const [appliedFilter, setAppliedFilter] = useState('');
 
   useEffect(() => {
     if (!token || !listId) {
@@ -31,12 +34,20 @@ export function useClickUpTasks(token: string | undefined, listId: string | unde
     fetchTasks();
   }, [token, listId]);
 
+  //useMemo ahora solo escucha a 'appliedFilter', no al input directo
   const filteredTasks = useMemo(() => {
+    if (!appliedFilter.trim()) return [];
     return tasks.filter((task) => {
       const emailValue = getCustomFieldValue(task, emailFieldId).toLowerCase();
-      return emailValue.includes(emailFilter.toLowerCase());
+      return emailValue.includes(appliedFilter.toLowerCase().trim());
     });
-  }, [tasks, emailFilter, emailFieldId]);
+  }, [tasks, appliedFilter, emailFieldId]);
 
-  return { filteredTasks, loading, error, emailFilter, setEmailFilter };
+  return { 
+    filteredTasks, 
+    loading, 
+    error, 
+    appliedFilter, 
+    setAppliedFilter 
+  };
 }

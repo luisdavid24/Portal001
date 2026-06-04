@@ -1,3 +1,5 @@
+// src/ClickUpTasksModule.tsx
+import React, { useState } from 'react';
 import { useClickUpTasks } from './hooks/useClickUpTasks';
 import { TaskCard } from './components/TaskCard';
 import './ClickUpTasksModule.css';
@@ -8,13 +10,30 @@ export default function ClickUpTasksModule() {
   const token = import.meta.env.VITE_CLICKUP_TOKEN;
   const listId = import.meta.env.VITE_CLICKUP_LIST_ID;
 
-  const { filteredTasks, loading, error, emailFilter, setEmailFilter } = useClickUpTasks(token, listId, EMAIL_FIELD_ID);
+  const [inputValue, setInputValue] = useState('');
+
+  const { 
+    filteredTasks, 
+    loading, 
+    error, 
+    appliedFilter, 
+    setAppliedFilter 
+  } = useClickUpTasks(token, listId, EMAIL_FIELD_ID);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAppliedFilter(inputValue); 
+  };
+
+  const handleClear = () => {
+    setInputValue('');
+    setAppliedFilter(''); 
+  };
 
   if (loading) return <div className="loading">Cargando datos desde ClickUp...</div>;
   if (error) return <div className="error">⚠️ Error: {error}</div>;
 
-  // Verificamos si el usuario ha escrito algo en el input (quitando espacios vacíos)
-  const isSearching = emailFilter.trim() !== '';
+  const isSearching = appliedFilter.trim() !== '';
 
   return (
     <div className="dashboard-container">
@@ -23,27 +42,37 @@ export default function ClickUpTasksModule() {
         <p className="dashboard-subtitle">Información consolidada de tareas</p>
       </header>
       
-      <div className="search-container">
+      <form onSubmit={handleSearch} className="search-container">
         <input
-          type="text" placeholder="🔍 Filtrar por correo electrónico..."
-          value={emailFilter} onChange={(e) => setEmailFilter(e.target.value)}
+          type="text" 
+          placeholder="🔍 Escribe un correo electrónico..."
+          value={inputValue} 
+          onChange={(e) => setInputValue(e.target.value)}
           className="search-input"
         />
-        {emailFilter && (
-          <button className="btn-clear-search" onClick={() => setEmailFilter('')}>
+        
+        <button 
+          type="submit" 
+          className="btn-search"
+          disabled={!inputValue.trim()}
+        >
+          Buscar
+        </button>
+
+        {inputValue && (
+          <button type="button" className="btn-clear-search" onClick={handleClear}>
             Limpiar
           </button>
         )}
-      </div>
+      </form>
 
-      
       {!isSearching ? (
         <div className="search-prompt">
-          <p>Introduce un correo electrónico para consultar las tareas asignadas.</p>
+          <p>Introduce un correo electrónico y haz clic en <strong>Buscar</strong> para consultar las tareas asignadas.</p>
         </div>
       ) : filteredTasks.length === 0 ? (
         <div className="no-results">
-          No se encontraron tareas con el correo electrónico: <strong>{emailFilter}</strong>
+          No se encontraron tareas con el correo electrónico: <strong>{appliedFilter}</strong>
         </div>
       ) : (
         <div className="tasks-grid">

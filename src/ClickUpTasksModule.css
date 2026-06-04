@@ -1,3 +1,6 @@
+/* ==========================================================================
+   Contenedor Principal y Estructura Base
+   ========================================================================== */
 
 .dashboard-container {
   max-width: 1200px;
@@ -24,14 +27,113 @@
   margin: 0;
 }
 
-/* Grid de Tarjetas */
+/* ==========================================================================
+   Sección de Filtro de Correo (Barra de Búsqueda Unificada)
+   ========================================================================== */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 650px; /* Ancho idóneo para evitar desbordes en línea */
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border: 1px solid var(--recopila-border);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--color-white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-shadow);
+}
+
+.btn-search {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-search:hover:not(:disabled) {
+  background-color: var(--recopila-green);
+}
+
+.btn-search:disabled {
+  background-color: var(--recopila-border);
+  color: var(--color-gray);
+  cursor: not-allowed;
+}
+
+.btn-clear-search {
+  padding: 12px 16px;
+  background-color: transparent;
+  border: 1px solid var(--recopila-border);
+  color: var(--color-dark);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-clear-search:hover {
+  background-color: var(--recopila-hover);
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   Estados de Flujo de Búsqueda (Mensajes informativos)
+   ========================================================================== */
+
+.search-prompt {
+  text-align: center;
+  padding: 30px;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  border: 1px solid var(--recopila-border);
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  background-color: #F8FAFC;
+  border: 1px dashed var(--recopila-border);
+  border-radius: 12px;
+  color: var(--color-gray);
+  font-size: 1rem;
+}
+
+.no-results strong {
+  color: var(--color-dark);
+}
+
+/* ==========================================================================
+   Grid de Tarjetas y Tarjeta Premium
+   ========================================================================== */
+
 .tasks-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 24px;
 }
 
-/* Tarjeta Premium */
 .task-card-premium {
   background-color: var(--color-white);
   border-radius: 12px;
@@ -81,7 +183,7 @@
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px; /* Pequeña separación entre filas */
+  gap: 2px;
 }
 
 /* Filas de Datos */
@@ -98,7 +200,6 @@
   border-bottom: none;
 }
 
-/* Etiquetas y Valores */
 .meta-label {
   color: var(--color-gray);
   font-weight: 500;
@@ -108,10 +209,9 @@
 .meta-value {
   color: var(--color-dark);
   text-align: right;
-  word-break: break-word; /* Evita que textos largos rompan el diseño */
+  word-break: break-word;
 }
 
-/* Clases Utilitarias dentro de las filas */
 .font-bold {
   font-weight: 600;
 }
@@ -127,7 +227,7 @@
 
 /* Fila Resaltada (Nombre Completo) */
 .highlight-row {
-  background-color: rgba(209, 0, 28, 0.04); /* Un sutil 4% del rojo primario */
+  background-color: rgba(209, 0, 28, 0.04);
   border: 1px solid rgba(209, 0, 28, 0.15);
   border-radius: 6px;
   padding: 10px 12px;
@@ -143,34 +243,54 @@
   color: var(--color-dark);
 }
 
-/* Estados de Carga y Error */
-.loading, .error {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 200px;
-  font-size: 1.1rem;
+/* ==========================================================================
+   Sección de Adjuntar Documentación (Novedad Frontend)
+   ========================================================================== */
+
+.attachment-upload-container {
+  margin: 15px 0;
+  padding: 10px 20px;
+  border-top: 1px solid var(--recopila-border);
+}
+
+.btn-upload-file {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-upload-file:hover:not(.disabled) {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 6px var(--color-shadow);
+}
+
+.btn-upload-file.disabled {
+  background-color: var(--recopila-hover);
+  color: var(--color-gray);
+  border-color: var(--recopila-border);
+  cursor: not-allowed;
+}
+
+.upload-error-text {
+  color: #d32f2f;
+  font-size: 0.85rem;
+  margin-top: 8px;
   font-weight: 500;
 }
 
-.loading {
-  color: var(--color-gray);
-}
-
-.error {
-  color: var(--color-primary);
-  background-color: rgba(209, 0, 28, 0.05);
-  margin: 40px;
-  padding: 20px;
-  border-radius: 8px;
-  border: 1px solid rgba(209, 0, 28, 0.2);
-}
-
-
-
-
 /* ==========================================================================
-   Sección de Comentarios (ClickUpList.css)
+   Sección de Comentarios (ClickUpList / Historial Interno)
    ========================================================================== */
 
 .comments-section {
@@ -178,7 +298,6 @@
   background-color: #FAFAFA;
 }
 
-/* Botón Desplegable */
 .btn-toggle-comments {
   width: 100%;
   background: none;
@@ -201,7 +320,6 @@
   padding: 0 16px 16px 16px;
 }
 
-/* Historial de Comentarios */
 .comments-list {
   max-height: 200px;
   overflow-y: auto;
@@ -209,23 +327,23 @@
   padding-right: 4px;
 }
 
-/* Scrollbar personalizado para la lista de comentarios */
 .comments-list::-webkit-scrollbar {
   width: 4px;
 }
+
 .comments-list::-webkit-scrollbar-thumb {
   background-color: #CBD5E1;
   border-radius: 4px;
 }
 
-.comment-loading-text, .comment-empty-text {
+.comment-loading-text, 
+.comment-empty-text {
   font-size: 0.8rem;
   color: var(--color-gray);
   text-align: center;
   margin: 12px 0;
 }
 
-/* Item de Comentario Individual */
 .comment-item {
   background-color: var(--color-white);
   border: 1px solid #E2E8F0;
@@ -262,7 +380,7 @@
 .comment-date {
   font-size: 0.7rem;
   color: var(--color-gray);
-  margin-left: auto; /* Empuja la fecha a la derecha */
+  margin-left: auto;
 }
 
 .comment-text {
@@ -273,7 +391,7 @@
   word-break: break-word;
 }
 
-/* Formulario de Entrada */
+/* Formulario de Entrada de Comentarios */
 .comment-form {
   display: flex;
   gap: 8px;
@@ -315,110 +433,28 @@
 }
 
 /* ==========================================================================
-   Nuevos estilos para el filtro de correo
+   Estados de Carga y Error Globales
    ========================================================================== */
 
-.search-container {
+.loading, 
+.error {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  width: 100%;
-  max-width: 500px; /* Para que no ocupe todo el ancho en pantallas gigantes */
-  position: relative;
-}
-
-.search-input {
-  width: 100%;
-  padding: 12px 16px;
-  font-size: 0.95rem;
-  border: 1px solid #CBD5E1;
-  border-radius: 8px;
-  outline: none;
-  background-color: var(--color-white);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.search-input:focus {
-  border-color: #334155; /* Cambia al color oscuro o primario de tu tema */
-  box-shadow: 0 0 0 3px rgba(51, 65, 85, 0.1);
-}
-
-.btn-clear-search {
-  position: absolute;
-  right: 12px;
-  background-color: #E2E8F0;
-  border: none;
-  padding: 4px 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 4px;
-  cursor: pointer;
-  color: #475569;
-  transition: background-color 0.15s;
-}
-
-.btn-clear-search:hover {
-  background-color: #CBD5E1;
-  color: #1E293B;
-}
-
-/* Estado sin resultados */
-.no-results {
-  text-align: center;
-  padding: 40px;
-  background-color: #F8FAFC;
-  border: 1px dashed #E2E8F0;
-  border-radius: 12px;
-  color: #64748B;
-  font-size: 1rem;
-}
-
-.no-results strong {
-  color: #1E293B;
-}
-
-
-
-.attachment-upload-container {
-  margin: 15px 0;
-  padding: 10px 0;
-  border-top: 1px solid var(--recopila-border);
-}
-
-.btn-upload-file {
-  display: inline-block;
-  padding: 10px 16px;
-  background-color: var(--color-white);
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.2s ease-in-out;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.btn-upload-file:hover:not(.disabled) {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  box-shadow: 0 4px 6px var(--color-shadow);
-}
-
-.btn-upload-file.disabled {
-  background-color: var(--recopila-hover);
-  color: var(--color-gray);
-  border-color: var(--recopila-border);
-  cursor: not-allowed;
-}
-
-.upload-error-text {
-  color: #d32f2f; /* Color estándar de alerta semántica */
-  font-size: 0.85rem;
-  margin-top: 8px;
+  min-height: 200px;
+  font-size: 1.1rem;
   font-weight: 500;
+}
+
+.loading {
+  color: var(--color-gray);
+}
+
+.error {
+  color: var(--color-primary);
+  background-color: rgba(209, 0, 28, 0.05);
+  margin: 40px;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid rgba(209, 0, 28, 0.2);
 }
