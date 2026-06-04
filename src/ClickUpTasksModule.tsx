@@ -30,8 +30,31 @@ export default function ClickUpTasksModule() {
     setAppliedFilter(''); 
   };
 
-  if (loading) return <div className="loading">Cargando datos desde ClickUp...</div>;
-  if (error) return <div className="error">⚠️ Error: {error}</div>;
+  // Estado con animación de carga (Spinner Orgánico)
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-spinner"></div>
+        <p className="loading-text">Consultando datos en ClickUp...</p>
+      </div>
+    );
+  }
+
+  // Estado con animación de error (Shake dinámico)
+  if (error) {
+    return (
+      <div className="error-container">
+        <div className="error-card">
+          <div className="error-icon">⚠️</div>
+          <h3 className="error-title">Hubo un problema</h3>
+          <p className="error-message">{error}</p>
+          <button className="btn-search" onClick={() => window.location.reload()}>
+            Reintentar
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const isSearching = appliedFilter.trim() !== '';
 

@@ -458,3 +458,127 @@
   border-radius: 8px;
   border: 1px solid rgba(209, 0, 28, 0.2);
 }
+
+/* ==========================================================================
+   Estados de Carga y Error Avanzados (Animados)
+   ========================================================================== */
+
+/* Contenedor de Carga */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+/* Spinner animado usando el verde principal y acento */
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--recopila-border);
+  border-top-color: var(--color-primary);
+  border-right-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.55, 0.055, 0.675, 0.19) infinite;
+}
+
+.loading-text {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-gray);
+  letter-spacing: 0.3px;
+}
+
+/* Contenedor e interfaz de Error con efecto Shake */
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.error-card {
+  background-color: var(--color-white);
+  border: 1px solid rgba(211, 47, 47, 0.2);
+  border-radius: 16px;
+  padding: 40px 30px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  
+  /* Animación de sacudida al aparecer */
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.error-icon {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+  display: inline-block;
+  
+  /* Animación de pulso continuo en el icono */
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.error-title {
+  font-size: 1.4rem;
+  color: var(--color-dark);
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.error-message {
+  color: var(--color-gray);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 25px 0;
+}
+
+/* ==========================================================================
+   Declaración de Keyframes (Efectos de Movimiento)
+   ========================================================================== */
+
+/* Giro del Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulso suave del Icono de Alerta */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Efecto Sacudida de Error Horizonal */
+@keyframes shake {
+  10%, 90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+  20%, 80% {
+    transform: translate3d(2px, 0, 0);
+  }
+  30%, 50%, 70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40%, 60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
