@@ -31,5 +31,29 @@ export const clickUpService = {
       body: JSON.stringify({ comment_text: commentText })
     });
     return response.ok;
+  },
+
+  async uploadAttachment(taskId: string, token: string, file: File): Promise<any> {
+    const url = `https://api.clickup.com/api/v2/task/${taskId}/attachment`;
+    
+    const formData = new FormData();
+    formData.append('attachment', file);
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': token
+        // NOTA: No agregues 'Content-Type': 'multipart/form-data' manualmente.
+        // El navegador lo gestiona automáticamente con los límites correspondientes (boundaries).
+      },
+      body: formData
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.err || 'Error al subir el archivo a ClickUp');
+    }
+
+    return await response.json();
   }
 };

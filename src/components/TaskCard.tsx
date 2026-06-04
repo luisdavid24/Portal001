@@ -1,6 +1,8 @@
+// src/components/TaskCard.tsx
 import type { ClickUpTask } from '../interfaces';
 import { formatDate, getCustomFieldValue } from '../utils/formatters';
 import { TaskComments } from './TaskComments';
+import { TaskAttachmentUpload } from './TaskAttachmentUpload'; // <-- Nuevo
 
 const EMAIL_FIELD_ID = 'c15cb418-3a80-4e4f-bd21-57c8bc3ca5c2';
 
@@ -28,6 +30,9 @@ export function TaskCard({ task, token }: { task: ClickUpTask; token: string | u
         <div className="meta-row-full highlight-row"><span className="meta-label">Nombre Completo</span><span className="meta-value font-bold">{getCustomFieldValue(task, '28f73905-6ec5-4798-a116-a73fa1221b60')}</span></div>
       </div>
 
+      {/* --- Integración de la nueva funcionalidad --- */}
+      <TaskAttachmentUpload taskId={task.id} token={token} />
+      
       <TaskComments taskId={task.id} token={token} />
     </div>
   );
