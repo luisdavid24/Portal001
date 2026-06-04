@@ -23,7 +23,17 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start; /* Alinea los elementos al inicio izquierdo */
   font-family: 'Arial', sans-serif;
+}
+
+/* Control dimensional de la nueva imagen del Logo */
+.brand-logo-img {
+  height: 45px; /* Altura idónea para la caja contenedora de 80px */
+  width: auto;  /* Mantiene la relación de aspecto original de la imagen */
+  display: block;
+  object-fit: contain;
+  margin-bottom: 2px;
 }
 
 .brand-slogan {
@@ -32,31 +42,6 @@
   font-weight: bold;
   color: var(--recopila-green);
   letter-spacing: 0.5px;
-  margin-bottom: -4px;
-}
-
-.brand-logo-text {
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -1.5px;
-  line-height: 1;
-}
-
-.logo-reco {
-  color: var(--recopila-green);
-}
-
-.logo-pila {
-  color: var(--recopila-gray);
-  position: relative;
-}
-
-.logo-leaf {
-  font-size: 1rem;
-  position: absolute;
-  bottom: 4px;
-  right: -16px;
-  opacity: 0.8;
 }
 
 /* Estilos del Menú de Navegación */
@@ -78,7 +63,7 @@
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 700;
-  text-transform: uppercase; /* Estilo de los menús de la marca */
+  text-transform: uppercase;
   letter-spacing: 0.3px;
   padding: 0.6rem 1.2rem;
   cursor: pointer;
@@ -91,9 +76,9 @@
   background-color: var(--recopila-hover);
 }
 
-/* Pestaña Activa estilo Recopila (Verde Sostenible con texto blanco) */
+/* Pestaña Activa estilo Recopila */
 .nav-link-btn.active {
-  color: #ffffff;
+  color: var(--color-white);
   background-color: var(--recopila-green);
   box-shadow: 0 4px 10px rgba(59, 122, 63, 0.2);
 }
@@ -105,6 +90,10 @@
     height: auto;
     padding: 1.2rem 0;
     gap: 1.2rem;
+  }
+
+  .navbar-brand-recopila {
+    align-items: center; /* Centra la imagen y el eslogan en móviles */
   }
 
   .navbar-menu {

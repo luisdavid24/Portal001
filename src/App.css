@@ -44,27 +44,3 @@ body {
   color: var(--color-white);
 }
 
-/* :root {
-  --color-primary: #D1001C;   
-  --color-dark: #262626;       
-  --color-white: #FFFFFF;      
-  --color-gray: #767676;       
-  --color-light-bg: #F4F5F7;   
-}
-
-body {
-  background-color: var(--color-light-bg);
-  color: var(--color-dark);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  margin: 0;
-  padding: 0;
-}
-
-.text-primary {
-  color: var(--color-primary);
-}
-
-.bg-dark {
-  background-color: var(--color-dark);
-  color: var(--color-white);
-} */
