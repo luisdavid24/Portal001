@@ -47,7 +47,6 @@ export default function ClickUpTasksModule() {
         <div className="error-card">
           <div className="error-icon">⚠️</div>
           <h3 className="error-title">Hubo un problema</h3>
-          <p className="error-message">{error}</p>
           <button className="btn-search" onClick={() => window.location.reload()}>
             Reintentar
           </button>

@@ -582,3 +582,399 @@
     transform: translate3d(4px, 0, 0);
   }
 }
+
+/* ==========================================================================
+   Contenedor Principal y Estructura Base
+   ========================================================================== */
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px 15px; /* Reducido para dejar más espacio libre en móviles */
+}
+
+/* Encabezado Responsivo */
+.dashboard-header {
+  margin-bottom: 24px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 16px;
+}
+
+.dashboard-header h2 {
+  font-size: 1.75rem; /* Ajuste dinámico para evitar cortes severos */
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  line-height: 1.2;
+  word-wrap: break-word; /* Evita que "Operaciones" se salga */
+}
+
+.dashboard-subtitle {
+  color: var(--color-gray);
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Sección de Filtro de Correo (Barra de Búsqueda 100% Responsiva)
+   ========================================================================== */
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  width: 100%;
+  max-width: 650px;
+  box-sizing: border-box;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0; /* CRÍTICO: Permite que el input se encoja correctamente en flexbox */
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  border: 1px solid var(--recopila-border);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--color-white);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-shadow);
+}
+
+.btn-search {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transition: background-color 0.2s ease;
+  white-space: nowrap; /* Evita que la palabra 'Buscar' se divida en dos líneas */
+}
+
+.btn-search:hover:not(:disabled) {
+  background-color: var(--recopila-green);
+}
+
+.btn-search:disabled {
+  background-color: var(--recopila-border);
+  color: var(--color-gray);
+  cursor: not-allowed;
+}
+
+.btn-clear-search {
+  padding: 12px 16px;
+  background-color: transparent;
+  border: 1px solid var(--recopila-border);
+  color: var(--color-dark);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.btn-clear-search:hover {
+  background-color: var(--recopila-hover);
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   Estados de Flujo de Búsqueda (Mensajes informativos)
+   ========================================================================== */
+
+.search-prompt {
+  text-align: center;
+  padding: 24px;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  border: 1px solid var(--recopila-border);
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  background-color: #F8FAFC;
+  border: 1px dashed var(--recopila-border);
+  border-radius: 12px;
+  color: var(--color-gray);
+  font-size: 1rem;
+}
+
+.no-results strong {
+  color: var(--color-dark);
+}
+
+/* ==========================================================================
+   Grid de Tarjetas y Tarjeta Premium
+   ========================================================================== */
+
+.tasks-grid {
+  display: grid;
+  /* El minmax baja a 280px para que quepa bien en pantallas móviles muy angostas */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.task-card-premium {
+  background-color: var(--color-white);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera de la Tarjeta */
+.card-top {
+  padding: 20px;
+  border-bottom: 1px solid #EDF2F7;
+  background: linear-gradient(180deg, var(--color-white) 0%, #FAFAFA 100%);
+}
+
+.task-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin: 10px 0 0 0;
+  line-height: 1.4;
+  word-wrap: break-word; /* Rompe títulos largos de ClickUp si es necesario */
+}
+
+/* Badge de Estado */
+.badge-status {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 20px;
+  border: 1px solid transparent;
+}
+
+/* Lista de Información Interior */
+.info-list {
+  padding: 12px 20px 20px 20px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Filas de Datos */
+.meta-row-full {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed #EDF2F7;
+  font-size: 0.875rem;
+  gap: 10px; /* Separación mínima si los elementos chocan */
+}
+
+.meta-row-full:last-child {
+  border-bottom: none;
+}
+
+.meta-label {
+  color: var(--color-gray);
+  font-weight: 500;
+  white-space: nowrap; /* Evita que etiquetas cortas como 'Fecha' se partan */
+}
+
+.meta-value {
+  color: var(--color-dark);
+  text-align: right;
+  word-break: break-all; /* SOLUCIÓN: Evita que el correo electrónico empuje una letra abajo */
+}
+
+.font-bold {
+  font-weight: 600;
+}
+
+.code-style {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #F8FAFC;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #334155;
+}
+
+/* Fila Resaltada (Nombre Completo) */
+.highlight-row {
+  background-color: rgba(209, 0, 28, 0.04);
+  border: 1px solid rgba(209, 0, 28, 0.15);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-top: 10px;
+}
+
+.highlight-row .meta-label {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.highlight-row .meta-value {
+  color: var(--color-dark);
+}
+
+/* ==========================================================================
+   Sección de Adjuntar Documentación
+   ========================================================================== */
+
+.attachment-upload-container {
+  margin: 5px 0;
+  padding: 10px 20px;
+  border-top: 1px solid var(--recopila-border);
+}
+
+.btn-upload-file {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-upload-file:hover:not(.disabled) {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 6px var(--color-shadow);
+}
+
+/* ==========================================================================
+   Media Queries para Dispositivos Móviles (Ajustes de Pantalla Chica)
+   ========================================================================== */
+
+@media (max-width: 580px) {
+  .dashboard-header h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Cambia la barra de búsqueda a vertical para que no se amontone nada horizontalmente */
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+
+  .btn-search, 
+  .btn-clear-search {
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+  }
+
+  /* Permite que las filas de datos se vuelvan verticales si el contenido es demasiado largo */
+  .meta-row-full {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .meta-value {
+    text-align: left;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Estados de Carga y Error Avanzados (Animados)
+   ========================================================================== */
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  width: 100%;
+}
+
+.loading-spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--recopila-border);
+  border-top-color: var(--color-primary);
+  border-right-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 1s cubic-bezier(0.55, 0.055, 0.675, 0.19) infinite;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-size: 1rem;
+  color: var(--color-gray);
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.error-card {
+  background-color: var(--color-white);
+  border: 1px solid rgba(211, 47, 47, 0.2);
+  border-radius: 16px;
+  padding: 30px 20px;
+  max-width: 450px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.error-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.error-title {
+  font-size: 1.25rem;
+  color: var(--color-dark);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.error-message {
+  color: var(--color-gray);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-3px, 0, 0); } 40%, 60% { transform: translate3d(3px, 0, 0); } }
