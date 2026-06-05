@@ -60,8 +60,8 @@ export default function ClickUpTasksModule() {
   return (
     <div className="dashboard-container">
       <header className="dashboard-header">
-        <h2 className="text-primary">Control de Operaciones</h2>
-        <p className="dashboard-subtitle">Información consolidada de tareas</p>
+        <h2 className="text-primary">Casos RECOPILA</h2>
+        <p className="dashboard-subtitle">Introduce tu correo electrónico en la barra de búsqueda para localizar tu ticket. Una vez dentro, podrás adjuntar documentos o añadir comentarios.</p>
       </header>
       
       <form onSubmit={handleSearch} className="search-container">

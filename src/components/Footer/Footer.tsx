@@ -30,23 +30,46 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bloque Central: Logo Corporativo e Identidad Visual (Según image_492a41.png) */}
+        {/* Bloque Central: Logo Corporativo e Identidad Visual */}
         <div className="footer-brand-center">
           <div className="brand-slogan">Reúne • Recolecta • Revive</div>
           <div className="brand-logo-text">
             <img 
-            src={Logo} 
-            alt="Recopila Logo" 
-            className="brand-logo-img"
-          />
-            
+              src={Logo} 
+              alt="Recopila Logo" 
+              className="brand-logo-img"
+            />
           </div>
           
-          {/* Iconos de Redes Sociales Simulados */}
+          {/* Iconos de Redes Sociales con Enlaces Activos */}
           <div className="footer-socials">
-            <span className="social-icon">f</span>
-            <span className="social-icon">📷</span>
-            <span className="social-icon">💬</span>
+            <a 
+              href="https://www.facebook.com/RecopilaColombia/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="social-icon"
+              title="Facebook"
+            >
+              f
+            </a>
+            <a 
+              href="https://www.instagram.com/recopilaColombia" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="social-icon"
+              title="Instagram"
+            >
+              📷
+            </a>
+            <a 
+              href="https://api.whatsapp.com/send?phone=573146485240&text=Hola,%20quiero%20saber%20m%C3%A1s%20sobre%20Recopila" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="social-icon"
+              title="WhatsApp"
+            >
+              💬
+            </a>
           </div>
         </div>
 

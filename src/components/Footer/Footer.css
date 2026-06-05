@@ -172,6 +172,10 @@
   padding: 0.2rem 0.5rem;
   border-radius: 4px;
 }
+
+.social-icon {
+  text-decoration: none; /* Quita el subrayado */
+}
 @media (max-width: 768px) {
   .footer-container {
     flex-direction: column;
