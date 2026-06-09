@@ -20,33 +20,3 @@ function App() {
 
 export default App;
 
-/* 
-src/
-├── assets/                  # Imágenes, logos, fuentes globales.
-├── components/              # Componentes GLOBALES y REUTILIZABLES (UI pura).
-│   ├── ui/                  # Componentes atómicos (Botones, Inputs, Modales genéricos).
-│   │   ├── Button/
-│   │   └── Modal/
-│   ├── Layout/              # Estructura de la app.
-│   │   ├── Navbar/
-│   │   └── Footer/
-│   └── Shared/              # Componentes de negocio que se usan en más de un módulo.
-├── features/                # LÓGICA DE NEGOCIO DIVIDIDA POR MÓDULOS (Features)
-│   ├── clickup-tasks/       # Todo lo relacionado a Tareas de ClickUp
-│   │   ├── components/      # Componentes exclusivos de este módulo (TaskCard, TaskComments)
-│   │   ├── hooks/           # useClickUpTasks, useClickUpComments
-│   │   ├── services/        # Peticiones API exclusivas de tareas
-│   │   └── ClickUpTasksModule.tsx # Punto de entrada del módulo
-│   └── tickets/             # Todo lo relacionado a Tickets (Tronex)
-│       ├── components/      # TicketCard, TicketForm, etc.
-│       ├── hooks/           # useClickUpTickets
-│       └── TicketPortal.tsx
-├── hooks/                   # Hooks globales (ej. useAuth, useTheme, useDebounce).
-├── services/                # Clientes de API globales (ej. configuración base de Axios/Fetch).
-│   └── api-client.ts
-├── types/                   # Tipados globales o interfaces compartidas.
-│   └── index.ts
-├── utils/                   # Funciones utilitarias puras (formatters, validadores).
-├── App.tsx
-├── main.tsx
-└── vite-env.d.ts */
