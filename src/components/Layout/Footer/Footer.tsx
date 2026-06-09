@@ -1,6 +1,6 @@
 import { TRONEX_FOOTER_DATA } from './footerConfig';
 import './Footer.css';
-import Logo from '../../../public/recopila-logo.png';
+import Logo from '../../../assets/recopilaLogo.png';
 
 export default function Footer() {
   const { companyName, copyrightYear } = TRONEX_FOOTER_DATA;

@@ -1,6 +1,6 @@
 // src/components/TaskCard.tsx
-import type { ClickUpTask } from '../interfaces';
-import { formatDate, getCustomFieldValue } from '../utils/formatters';
+import type { ClickUpTask } from '../../../interfaces';
+import { formatDate, getCustomFieldValue } from '../../../utils/formatters';
 import { TaskComments } from './TaskComments';
 import { TaskAttachmentUpload } from './TaskAttachmentUpload'; // <-- Nuevo
 

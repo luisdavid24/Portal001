@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { clickUpService } from '../services/clickupService';
-import { getCustomFieldValue } from '../utils/formatters';
-import type { ClickUpTask } from '../interfaces';
+import { getCustomFieldValue } from '../../../utils/formatters';
+import type { ClickUpTask } from '../../../interfaces';
 
 const EMAIL_FIELD_ID = 'c15cb418-3a80-4e4f-bd21-57c8bc3ca5c2';
 

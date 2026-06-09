@@ -1,5 +1,5 @@
 import './Navbar.css';
-import Logo from '../../../public/recopila-logo.png';
+import Logo from '../../../assets/recopilaLogo.png';
 
 export default function Navbar() {
   return (

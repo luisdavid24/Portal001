@@ -1,8 +1,8 @@
 // src/hooks/useClickUpTasks.ts
 import { useState, useEffect, useMemo } from 'react';
 import { clickUpService } from '../services/clickupService';
-import { getCustomFieldValue } from '../utils/formatters';
-import type { ClickUpTask } from '../interfaces';
+import { getCustomFieldValue } from '../../../utils/formatters';
+import type { ClickUpTask } from '../../../interfaces';
 
 export function useClickUpTasks(token: string | undefined, listId: string | undefined, emailFieldId: string) {
   const [tasks, setTasks] = useState<ClickUpTask[]>([]);

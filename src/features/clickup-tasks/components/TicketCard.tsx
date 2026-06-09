@@ -1,5 +1,5 @@
-import type { ClickUpTask } from '../interfaces';
-import { formatDate, getCustomFieldValue } from '../utils/formatters';
+import type { ClickUpTask } from '../../../interfaces';
+import { formatDate, getCustomFieldValue } from '../../../utils/formatters';
 import { TaskComments } from './TaskComments';
 
 export function TicketCard({ task, token }: { task: ClickUpTask; token: string | undefined }) {

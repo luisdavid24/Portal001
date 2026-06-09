@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { clickUpService } from '../services/clickupService';
-import type { Comment } from '../interfaces';
+import type { Comment } from '../../../interfaces';
 
 export function useClickUpComments(taskId: string, token: string | undefined, isOpen: boolean) {
   const [comments, setComments] = useState<Comment[]>([]);

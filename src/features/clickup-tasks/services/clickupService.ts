@@ -1,5 +1,4 @@
-import type { ClickUpTask, Comment } from '../interfaces'; 
-
+import type { ClickUpTask, Comment } from '../../../interfaces'; 
 
 const API_BASE_URL = 'https://api.clickup.com/api/v2';
 
