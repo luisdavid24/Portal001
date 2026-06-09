@@ -10,7 +10,7 @@ export interface FooterSection {
 }
 
 export const TRONEX_FOOTER_DATA = {
-  companyName: 'TRONEX S.A.',
+  companyName: 'TRONEX S.A.S.',
   copyrightYear: new Date().getFullYear(),
   sections: [
     {

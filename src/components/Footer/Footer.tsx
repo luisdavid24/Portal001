@@ -1,10 +1,9 @@
 import { TRONEX_FOOTER_DATA } from './footerConfig';
-import { FooterColumn } from './FooterColumn';
 import './Footer.css';
 import Logo from '../../../public/recopila-logo.png';
 
 export default function Footer() {
-  const { companyName, copyrightYear, sections } = TRONEX_FOOTER_DATA;
+  const { companyName, copyrightYear } = TRONEX_FOOTER_DATA;
 
   return (
     <footer className="recopila-footer">
@@ -23,12 +22,7 @@ export default function Footer() {
 
       <div className="footer-container">
         
-        {/* Bloque Izquierdo: Dinámico (Ej: Contáctanos) */}
-        <div className="footer-grid-sections">
-          {sections.slice(0, 1).map((section, index) => (
-            <FooterColumn key={index} section={section} />
-          ))}
-        </div>
+        
 
         {/* Bloque Central: Logo Corporativo e Identidad Visual */}
         <div className="footer-brand-center">
@@ -73,12 +67,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bloque Derecho: Dinámico (Ej: Navega) */}
-        <div className="footer-grid-sections">
-          {sections.slice(1).map((section, index) => (
-            <FooterColumn key={index} section={section} />
-          ))}
-        </div>
+       
 
       </div>
 
