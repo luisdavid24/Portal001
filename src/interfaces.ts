@@ -43,6 +43,6 @@ export interface Comment {
     username: string;
     initials: string;
     color: string;
-    email?: string; // <-- Agregar si la API de ClickUp lo provee
+    email?: string; 
   };
 }
