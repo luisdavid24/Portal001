@@ -62,8 +62,8 @@ Para interactuar con la API de ClickUp, el proyecto requiere de variables de ent
 VITE_CLICKUP_TOKEN=pk_your_personal_token_here
 
 # Identificadores de listas de ClickUp (Mesas de Trabajo)
-VITE_CLICKUP_LIST_ID=123456789     # ID de la lista principal de Casos
-VITE_CLICKUP_LIST_ID2=987654321    # ID de la lista secundaria para Mesa de Tickets
+VITE_CLICKUP_LIST_ID=12....89     # ID de la lista principal de Casos
+
 
 ```
 
